@@ -12,11 +12,16 @@ trustPolicy: no-downgrade
 # version. Selectors and values stay on the current major so an older
 # major is not rewritten. postcss 8.5.31 requires source-map-js ^1.2.2;
 # magicast still allows 1.2.1, so that package is floored here too.
-# markdown-it is the exception: CVE-2026-111758 and CVE-2026-111759 are
-# fixed only on 15.0.2+, and fumanchu 4.7.2 still requests ^14. 15.0.3
-# was published 2026-10-16. vite 8.3.8 (GHSA-p4f5-76q4-ffq7) was published
-# 2026-11-11. zod 4.6.7 (CVE-2023-54404) was published 2026-10-12.
-# All three are outside the 7-day minimumReleaseAge.
+# markdown-it stays on major 15. fumanchu 4.7.2 still requests ^14.
+# GHSA-jhpg-x5vq-g93g is fixed in 15.1.0. GHSA-fr4w-pm8g-6jv6 is fixed in 15.2.1.
+# npm published 15.2.1 on 2026-12-23. That date is outside the 7-day age.
+# Pin 15.2.1. npm published 15.2.2 on 2026-12-27. That date is inside the 7-day age.
+# vite 8.3.8 (GHSA-p4f5-76q4-ffq7) was published 2026-11-11.
+# zod 4.6.7 (CVE-2023-54404) was published 2026-10-12.
+# Those dates are outside the 7-day minimumReleaseAge.
+# style-to-object 2.0.2 pins inline-style-parser to 0.2.9.
+# GHSA-wpgp-r9j3-rqqg is fixed in 0.2.11.
+# npm published 0.2.11 on 2026-12-22. That date is outside the 7-day age.
 # set-cookie-parser 2.7.2 has prototype pollution (AIKIDO-2026-269475).
 # light-my-request 6.6.0 requests ^2.6.0. No release requires 2.7.3.
 # 2.7.3 was published on 2026-10-23. That date is outside the 7-day age.
@@ -33,7 +38,8 @@ overrides:
   "undici@7": ">=7.30.1 <8"
   "undici@8": ">=8.12.2 <9"
   "vite@8": ">=8.3.8 <9"
-  "markdown-it": "15.0.3"
+  "markdown-it": "15.2.1"
+  "inline-style-parser": "0.2.11"
   "zod@4": ">=4.6.7 <5"
   "set-cookie-parser@<2.7.3": "2.7.3"
   "ws@8": ">=8.23.0 <9"
