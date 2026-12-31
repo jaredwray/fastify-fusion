@@ -26,9 +26,13 @@ trustPolicy: no-downgrade
 # light-my-request 6.6.0 requests ^2.6.0. No release requires 2.7.3.
 # 2.7.3 was published on 2026-10-23. That date is outside the 7-day age.
 # ws 8.21.0 can exhaust memory (GHSA-37g9-w4hg-h9qr, CVE-2026-140009).
-# miniflare pins ws to 8.21.0. No miniflare release allows 8.23.0.
+# miniflare 5.20261006.1-alpha pins ws to 8.21.0.
+# miniflare 5.20261217.1 pins ws to 8.23.1.
+# ws 8.23.0 through 8.23.3 have denial of service flaws.
+# CVE-2026-162250, CVE-2026-162251, CVE-2026-162252, and CVE-2026-162253
+# are fixed in 8.23.4.
 # The floor stays on major 8.
-# npm published 8.23.0 on 2026-11-12.
+# npm published 8.23.4 on 2026-12-18.
 # That date is outside the 7-day age.
 overrides:
   chokidar: 5.0.0
@@ -42,7 +46,7 @@ overrides:
   "inline-style-parser": "0.2.11"
   "zod@4": ">=4.6.7 <5"
   "set-cookie-parser@<2.7.3": "2.7.3"
-  "ws@8": ">=8.23.0 <9"
+  "ws@8": ">=8.23.4 <9"
 
 allowBuilds:
   "@swc/core": true
